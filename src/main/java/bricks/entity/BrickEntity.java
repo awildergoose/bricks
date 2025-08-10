@@ -13,20 +13,24 @@ import net.minecraft.particle.ItemStackParticleEffect;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
 
 public class BrickEntity extends PersistentProjectileEntity {
-    private static final float DAMAGE = 10f;
+    public static final float DAMAGE = 10f;
+    public static final float SPEED = 1.5f;
 
     public BrickEntity(EntityType<BrickEntity> entityType, World world) {
         super(entityType, world);
+        this.setSound(SoundEvents.BLOCK_STONE_BREAK);
     }
 
     protected BrickEntity(LivingEntity owner, World world, ItemStack stack) {
         super(Bricks.BRICK_ENTITY, owner, world, stack, stack);
+        this.setSound(SoundEvents.BLOCK_STONE_BREAK);
     }
 
     public static BrickEntity create(LivingEntity owner, World world, ItemStack stack) {
@@ -67,6 +71,7 @@ public class BrickEntity extends PersistentProjectileEntity {
     @Override
     protected void onCollision(HitResult hitResult) {
         super.onCollision(hitResult);
+
         if (!this.getWorld().isClient) {
             this.getWorld().sendEntityStatus(this, (byte)3);
             this.discard();

@@ -2,16 +2,16 @@
 	"schemaVersion": 1,
 	"id": "bricks",
 	"version": "${version}",
-	"name": "bricks",
+	"name": "Bricks",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
-		"Me!"
+		"awildergoose"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://www.github.com/awildergoose/bricks",
+		"issues": "https://www.github.com/awildergoose/bricks/issues"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/bricks/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -34,8 +34,5 @@
 		"minecraft": "~1.21.8",
 		"java": ">=21",
 		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
 	}
 }

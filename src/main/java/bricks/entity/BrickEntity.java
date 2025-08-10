@@ -3,9 +3,11 @@ package bricks.entity;
 import bricks.Bricks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -25,12 +27,10 @@ public class BrickEntity extends PersistentProjectileEntity {
 
     public BrickEntity(EntityType<BrickEntity> entityType, World world) {
         super(entityType, world);
-        this.setSound(SoundEvents.BLOCK_STONE_BREAK);
     }
 
     protected BrickEntity(LivingEntity owner, World world, ItemStack stack) {
         super(Bricks.BRICK_ENTITY, owner, world, stack, stack);
-        this.setSound(SoundEvents.BLOCK_STONE_BREAK);
     }
 
     public static BrickEntity create(LivingEntity owner, World world, ItemStack stack) {
@@ -56,12 +56,24 @@ public class BrickEntity extends PersistentProjectileEntity {
 
     @Override
     protected void onEntityHit(EntityHitResult entityHitResult) {
-        super.onEntityHit(entityHitResult);
         if (!this.getWorld().isClient) {
             Entity entity = entityHitResult.getEntity();
-            entity.damage((ServerWorld) this.getWorld(), this.getDamageSources().thrown(this, this.getOwner()), DAMAGE);
+            Entity owner = this.getOwner();
+
+            DamageSource damageSource = this.getDamageSources().thrown(entity, owner);
+
+            float damage = EnchantmentHelper.getDamage((ServerWorld) this.getWorld(), this.getItemStack(), entity, damageSource, DAMAGE);
+
+            if (entity.damage((ServerWorld) this.getWorld(), damageSource, damage)) {
+                if (entity instanceof LivingEntity livingEntity) {
+                    this.knockback(livingEntity, damageSource);
+                }
+
+                this.discard();
+            }
         }
     }
+
 
     @Override
     protected ItemStack getDefaultItemStack() {
@@ -72,6 +84,7 @@ public class BrickEntity extends PersistentProjectileEntity {
     protected void onCollision(HitResult hitResult) {
         super.onCollision(hitResult);
 
+        this.playSound(SoundEvents.BLOCK_STONE_BREAK, 1.0f, 1.0f);
         if (!this.getWorld().isClient) {
             this.getWorld().sendEntityStatus(this, (byte)3);
             this.discard();

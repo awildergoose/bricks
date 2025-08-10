@@ -1,38 +1,39 @@
 {
-	"schemaVersion": 1,
-	"id": "bricks",
-	"version": "${version}",
-	"name": "Bricks",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"awildergoose"
-	],
-	"contact": {
-		"sources": "https://www.github.com/awildergoose/bricks",
-		"issues": "https://www.github.com/awildergoose/bricks/issues"
-	},
-	"license": "MIT",
-	"icon": "assets/bricks/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"bricks.Bricks"
-		],
-		"client": [
-			"bricks.BricksClient"
-		]
-	},
-	"mixins": [
-		"bricks.mixins.json",
-		{
-			"config": "bricks.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.17.2",
-		"minecraft": "~1.21.8",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "bricks",
+  "version": "${version}",
+  "name": "Bricks",
+  "description": "Throw bricks at everyone and anyone!",
+  "authors": [
+    "awildergoose",
+    "Hybid_Prime"
+  ],
+  "contact": {
+    "sources": "https://www.github.com/awildergoose/bricks",
+    "issues": "https://www.github.com/awildergoose/bricks/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/bricks/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "bricks.Bricks"
+    ],
+    "client": [
+      "bricks.BricksClient"
+    ]
+  },
+  "mixins": [
+    "bricks.mixins.json",
+    {
+      "config": "bricks.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "~1.21.8",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bricks"
+  ],
+  "result": {
+    "id": "minecraft:brick",
+    "count": 4
+  },
+  "advancement": "bricks:recipes/bricks"
+}

@@ -45,7 +45,6 @@ public class Bricks implements ModInitializer {
 				BrickEntity entity = Bricks.BRICK_ENTITY.spawn(serverWorld, blockPos, SpawnReason.DISPENSER);
 
 				if (entity != null) {
-
 					entity.setPosition(entity.getPos().offset(Direction.UP, 0.5));
 					entity.setVelocity(direction.getDoubleVector().multiply(BrickEntity.SPEED));
 					stack.decrement(1);

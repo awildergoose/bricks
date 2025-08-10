@@ -74,7 +74,5 @@ public class BrickEntity extends PersistentProjectileEntity {
     }
 
     @Override
-    protected void onBlockHit(BlockHitResult blockHitResult) {
-        super.onCollision(blockHitResult);
-    }
+    protected void onBlockHit(BlockHitResult blockHitResult) {}
 }
